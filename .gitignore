@@ -1,0 +1,13 @@
+# IDE and system files
+.agent/
+.gemini/
+.DS_Store
+Thumbs.db
+
+# Brain/Artifacts (if you don't want them in the repo)
+brain/
+
+# Local env files
+.env
+node_modules/
+dist/

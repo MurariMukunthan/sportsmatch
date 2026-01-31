@@ -1,0 +1,578 @@
+/* Design System & Variables */
+:root {
+  /* Colors - Android Material 3 Inspired */
+  --primary-gradient: linear-gradient(180deg, #6750A4 0%, #D0BCFF 100%);
+  --md-surface: #1C1B1F;
+  --md-surface-variant: #49454F;
+  --md-primary: #D0BCFF;
+  --md-secondary: #CCC2DC;
+  --md-error: #F2B8B5;
+  --md-on-surface: #E6E1E5;
+  --md-on-surface-variant: #CAC4D0;
+
+  --bg-dark: #0f0f1e;
+  --bg-glass: rgba(255, 255, 255, 0.08);
+
+  /* Sport Colors */
+  --badminton: #ff6b9d;
+  --table-tennis: #4facfe;
+  --football: #43e97b;
+  --squash: #ffa502;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+
+  /* Borders */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Transitions */
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #121212;
+  color: var(--md-on-surface);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Android Phone Frame Simulation */
+.phone-frame {
+  width: 375px;
+  height: 780px;
+  background: var(--md-surface);
+  border: 12px solid #222;
+  border-radius: 40px;
+  position: relative;
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Status Bar */
+.status-bar {
+  height: 44px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.status-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.status-icons .material-icons {
+  font-size: 1.2rem;
+}
+
+/* App Container */
+.app-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Views */
+.view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding-bottom: 70px;
+  /* Room for bottom nav */
+  background: var(--md-surface);
+}
+
+.view.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* App Header */
+.app-header {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header .logo {
+  font-size: 2.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sport Filters (Horizontal Scroll) */
+.sport-filter-container {
+  padding-bottom: 16px;
+}
+
+.sport-filter-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 24px;
+  scrollbar-width: none;
+}
+
+.sport-filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.sport-chip {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--md-surface-variant);
+  background: transparent;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sport-chip.active {
+  background: var(--md-primary);
+  color: var(--md-surface);
+  border-color: var(--md-primary);
+}
+
+/* Card Stack Section */
+.card-section {
+  flex: 1;
+  padding: 0 16px;
+  position: relative;
+}
+
+.card-stack {
+  height: 500px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.partner-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--md-surface-variant);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image-container {
+  height: 60%;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.card-details-mobile {
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.mobile-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.mobile-info {
+  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+  margin-top: 4px;
+}
+
+/* Bottom Action Buttons (Card) */
+.card-actions-overlay {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: var(--md-surface-variant);
+}
+
+.fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.fab:active {
+  transform: scale(0.9);
+}
+
+.fab-skip {
+  background: #333;
+  color: #ff6b9d;
+}
+
+.fab-match {
+  background: var(--md-primary);
+  color: var(--md-surface);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+  background: #111;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: 20px;
+  z-index: 200;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  color: var(--md-on-surface-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  width: 60px;
+}
+
+.nav-item.active {
+  color: var(--md-primary);
+}
+
+.nav-item .material-icons {
+  font-size: 24px;
+}
+
+.nav-item span:not(.material-icons) {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Chat List View */
+.view-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--md-surface-variant);
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  display: flex;
+  padding: 16px 24px;
+  gap: 16px;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chat-item:active {
+  background: var(--md-surface-variant);
+}
+
+.chat-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.chat-info {
+  flex: 1;
+}
+
+.chat-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.chat-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.chat-time {
+  font-size: 0.8rem;
+  color: var(--md-on-surface-variant);
+}
+
+.chat-preview {
+  font-size: 0.9rem;
+  color: var(--md-on-surface-variant);
+  margin-top: 4px;
+}
+
+/* Individual Chat Screen */
+#chatScreen {
+  z-index: 300;
+  padding-bottom: 0;
+}
+
+.chat-header {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--md-surface-variant);
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.chat-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-size: cover;
+}
+
+.chat-user-name {
+  font-weight: 700;
+}
+
+.chat-user-status {
+  font-size: 0.75rem;
+  color: #43e97b;
+  display: block;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.msg-partner {
+  align-self: flex-start;
+  background: var(--md-surface-variant);
+  border-bottom-left-radius: 4px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--md-primary);
+  color: var(--md-surface);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-input-area {
+  padding: 12px 16px 32px;
+  display: flex;
+  gap: 12px;
+  background: var(--md-surface);
+}
+
+.chat-input-area input {
+  flex: 1;
+  background: var(--md-surface-variant);
+  border: none;
+  border-radius: 24px;
+  padding: 12px 20px;
+  color: white;
+}
+
+#sendMessageBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--md-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Match Modal */
+.match-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.match-modal.show {
+  display: flex;
+}
+
+.match-modal-content {
+  text-align: center;
+  padding: 40px;
+  animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.match-animation {
+  font-size: 5rem;
+  margin-bottom: 20px;
+}
+
+.match-modal h2 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  color: var(--md-primary);
+}
+
+.match-avatars {
+  display: flex;
+  justify-content: center;
+  gap: -10px;
+  margin: 30px 0;
+}
+
+.user-avatar,
+.partner-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid var(--md-primary);
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background-color: #333;
+}
+
+.match-action-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 30px;
+  border: none;
+  background: var(--md-primary);
+  color: var(--md-surface);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.match-close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+/* Swipe Animations */
+.swipe-right {
+  animation: slideRight 0.5s forwards;
+}
+
+.swipe-left {
+  animation: slideLeft 0.5s forwards;
+}
+
+@keyframes slideRight {
+  to {
+    transform: translateX(200%) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes slideLeft {
+  to {
+    transform: translateX(-200%) rotate(-30deg);
+    opacity: 0;
+  }
+}

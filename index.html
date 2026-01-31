@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Find sports partners in Milton Keynes - Connect with people who love Badminton, Table Tennis, Football, and Squash">
+  <title>SportMatch MK - Find Your Sports Partner in Milton Keynes</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Android Simulation Wrapper -->
+  <div class="phone-frame">
+    <div class="status-bar">
+      <div class="time" id="currentTime">16:20</div>
+      <div class="status-icons">
+        <span class="material-icons">signal_cellular_4_bar</span>
+        <span class="material-icons">wifi</span>
+        <span class="material-icons">battery_full</span>
+      </div>
+    </div>
+
+    <div class="app-container">
+      <!-- Main Application View -->
+      <div id="mainView" class="view active">
+        <!-- Header -->
+        <header class="app-header">
+          <div class="logo">🏸</div>
+          <h1>SportMatch MK</h1>
+          <div class="mode-toggle-container">
+            <button class="mode-btn active" id="modeAdult">
+              <span>👤</span>
+            </button>
+            <button class="mode-btn" id="modeKids">
+              <span>👶</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Sport Filter -->
+        <div class="sport-filter-container">
+          <div class="sport-filter-scroll">
+            <button class="sport-chip active" data-sport="all">All</button>
+            <button class="sport-chip" data-sport="badminton">🏸 Badminton</button>
+            <button class="sport-chip" data-sport="table-tennis">🏓 Table Tennis</button>
+            <button class="sport-chip" data-sport="football">⚽ Football</button>
+            <button class="sport-chip" data-sport="squash">🎾 Squash</button>
+          </div>
+        </div>
+
+        <!-- Card Section -->
+        <div class="card-section">
+          <div class="card-stack" id="cardStack">
+            <!-- Cards will be dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Venue Quick List (Hidden by default in swipe view) -->
+        <div id="venuesView" class="sub-view">
+          <div class="venues-grid" id="venuesGrid">
+            <!-- Venues will be dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat List View -->
+      <div id="chatListView" class="view">
+        <header class="view-header">
+          <h2>Messages</h2>
+        </header>
+        <div class="chat-list" id="chatList">
+          <!-- Chat items will be populated here -->
+        </div>
+      </div>
+
+      <!-- Individual Chat Screen -->
+      <div id="chatScreen" class="view">
+        <header class="chat-header">
+          <button class="back-btn" id="closeChatBtn">
+            <span class="material-icons">arrow_back</span>
+          </button>
+          <div class="chat-user-info">
+            <div class="chat-user-avatar" id="chatUserAvatar"></div>
+            <div class="chat-user-details">
+              <span class="chat-user-name" id="chatUserName">Emma</span>
+              <span class="chat-user-status">Online</span>
+            </div>
+          </div>
+        </header>
+        <div class="chat-messages" id="chatMessages">
+          <!-- Messages will go here -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Type a message...">
+          <button id="sendMessageBtn">
+            <span class="material-icons">send</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-view="mainView">
+          <span class="material-icons">swipe</span>
+          <span>Explore</span>
+        </button>
+        <button class="nav-item" data-view="chatListView">
+          <span class="material-icons">chat</span>
+          <span>Chats</span>
+        </button>
+        <button class="nav-item">
+          <span class="material-icons">person</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Match Modal -->
+  <div class="match-modal" id="matchModal">
+    <div class="match-modal-content">
+      <div class="match-animation">🎉</div>
+      <h2>It's a Match!</h2>
+      <p>You and <span id="matchedName"></span> have both swiped right!</p>
+      <div class="match-avatars">
+        <div class="user-avatar">👤</div>
+        <div class="partner-avatar" id="matchedAvatar"></div>
+      </div>
+      <button class="match-action-btn" id="startChatBtn">Send Message</button>
+      <button class="match-close-btn" id="closeMatchBtn">Keep Swiping</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
